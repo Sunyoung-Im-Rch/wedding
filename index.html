@@ -6,6 +6,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#fcf0f3">
 <!--OG-->
 {% assign w = site.data.wedding %}
 {% assign og = site.static_files | where_exp: "f", "f.path contains '/photos/main/'" | first %}
@@ -19,18 +20,20 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&display=swap" rel="stylesheet">
 <style>
-/* VOICE  조용하고 다정한, 종이 청첩장 같은 한 장
-   IDEA   활판 인쇄 청첩장을 한 장씩 넘기는 느낌
-   PICTURE 첫 화면을 가득 채우는 메인 사진 + 이름
-   COLOUR 따뜻한 종이색, 먹색 글씨, 말린 장미색 포인트
+/* VOICE  조용하고 다정한, 봄날에 건네는 종이 청첩장
+   IDEA   벚꽃잎이 흩날리는 사월의 오후
+   PICTURE 첫 화면을 가득 채우는 메인 사진 위로 벚꽃잎이 날리고, 이름이 천천히 떠오름
+   COLOUR 벚꽃 분홍 종이색, 먹색 글씨, 진한 벚꽃색 포인트
    TYPE   고운바탕(제목) + 고운돋움(본문)
    LAYOUT 폰 폭 한 줄 세로 흐름, 최대 480px 중앙 정렬 */
-:root{color-scheme:light dark;--bg:light-dark(#fbf9f6,#1a1718);--paper:light-dark(#f3eee8,#241f21);--ink:light-dark(#2e2828,#eee6e2);--soft:light-dark(#7d7270,#b3a8a6);--rose:light-dark(#a86574,#dc9aaa);--line:light-dark(#e4dcd5,#3a3234)}
+:root{color-scheme:light dark;--bg:light-dark(#fffafb,#1c1719);--paper:light-dark(#fcf0f3,#271e22);--ink:light-dark(#3a2e31,#f1e6e9);--soft:light-dark(#86727a,#b9a8ae);--rose:light-dark(#b85773,#f0a5b8);--blossom:light-dark(#f6c9d4,#8a4f60);--line:light-dark(#f0dde2,#3d3035)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:light-dark(#ebe6e0,#0f0d0e);color:var(--ink);font:16px/1.8 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+body{margin:0;background:light-dark(#f6e6ea,#100c0e);color:var(--ink);font:16px/1.8 "Gowun Dodum",system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
 .wrap{max-width:480px;margin:0 auto;background:var(--bg);min-height:100vh}
 h2{font:700 13px/1 "Gowun Batang",serif;color:var(--rose);letter-spacing:.2em;text-align:center;margin:0 0 6px}
+/* 섹션 제목 위 작은 벚꽃 */
+h2::before,.end::before{content:"";display:block;width:22px;height:22px;margin:0 auto 14px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cg fill='%23f2b3c3'%3E%3Cpath id='p' d='M12 12C8.6 9.2 8.4 4.6 10.4 2.4L12 4l1.6-1.6c2 2.2 1.8 6.8-1.6 9.6z'/%3E%3Cuse href='%23p' transform='rotate(72 12 12)'/%3E%3Cuse href='%23p' transform='rotate(144 12 12)'/%3E%3Cuse href='%23p' transform='rotate(216 12 12)'/%3E%3Cuse href='%23p' transform='rotate(288 12 12)'/%3E%3C/g%3E%3Ccircle cx='12' cy='12' r='1.6' fill='%23d4728a'/%3E%3C/svg%3E") center/contain no-repeat}
 h3{font:400 24px/1.3 "Gowun Batang",serif;text-align:center;margin:0 0 28px}
 .sec{padding:72px 28px;text-align:center}.alt{background:var(--paper)}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border:1px solid var(--line);border-radius:22px;background:var(--bg);color:var(--ink);font:inherit;font-size:14px;text-decoration:none;cursor:pointer}
@@ -44,13 +47,18 @@ h3{font:400 24px/1.3 "Gowun Batang",serif;text-align:center;margin:0 0 28px}
 
 <style>
 .cover{position:relative;height:min(100svh,860px);min-height:560px;overflow:hidden;background:var(--paper)}
-.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cover>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;animation:bloomIn 7s cubic-bezier(.2,.6,.2,1) both}
 .cover .empty{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);font-size:14px;padding:24px}
-.cover .shade{position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(transparent,rgba(20,14,14,.62))}
-.cover .txt{position:absolute;inset:auto 0 0;padding:0 24px 56px;color:#fff;text-align:center}
+.cover .veil{position:absolute;inset:0;background:linear-gradient(180deg,rgba(255,214,226,.38),rgba(255,214,226,0) 38%);pointer-events:none}
+.cover .shade{position:absolute;inset:auto 0 0;height:58%;background:linear-gradient(transparent,rgba(58,26,38,.62))}
+.cover .txt{position:absolute;inset:auto 0 0;padding:0 24px 56px;color:#fff;text-align:center;text-shadow:0 1px 12px rgba(60,20,35,.35);animation:riseIn 1.6s .7s ease both}
+.cover .hello{margin:0 0 12px;font:400 12px/1 "Gowun Batang",serif;letter-spacing:.32em;opacity:.9}
 .cover .names{font:400 clamp(32px,9vw,44px)/1.15 "Gowun Batang",serif;margin:0}
 .cover .names span{font-size:.55em;margin:0 .35em;vertical-align:.25em}
 .cover .when{margin:14px 0 0;font-size:15px;letter-spacing:.04em;opacity:.95}
+.cover .petals{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:2}
+@keyframes bloomIn{from{transform:scale(1.12);filter:brightness(1.12) saturate(.9)}to{transform:none;filter:none}}
+@keyframes riseIn{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 </style>
 <section class="cover" id="cover"></section>
 
@@ -147,7 +155,81 @@ const copy = (t, msg) => navigator.clipboard.writeText(t).then(() => toast(msg),
 
 /* 커버 */
 $('#cover').innerHTML = (mainImg ? `<img src="${esc(src(mainImg))}" alt="메인 사진">` : `<div class="empty">photos/main 폴더에 메인 사진을 올려주세요</div>`) +
-  `<div class="shade"></div><div class="txt"><p class="names">${esc(g.first)}<span>그리고</span>${esc(b.first)}</p><p class="when">${esc(dateTxt)}<br>${esc(v.name)}</p></div>`;
+  `<div class="veil"></div><div class="shade"></div><div class="txt"><p class="hello">WE'RE GETTING MARRIED</p><p class="names">${esc(g.first)}<span>그리고</span>${esc(b.first)}</p><p class="when">${esc(dateTxt)}<br>${esc(v.name)}</p></div>`;
+
+/* 벚꽃잎 흩날리기 (첫 화면) — 처음엔 바람에 한 번 쏟아지고, 이후엔 잔잔하게 */
+(() => {
+  const cover = $('#cover');
+  const cv = document.createElement('canvas');
+  cv.className = 'petals'; cv.setAttribute('aria-hidden', 'true');
+  cover.appendChild(cv);
+  const ctx = cv.getContext('2d'); if (!ctx) return;
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const TONES = [['#fff4f6', '#f5b5c5'], ['#ffffff', '#f7c6d2'], ['#ffe9ee', '#ec9db2'], ['#fff7f8', '#f9d3dc']];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  let w = 0, h = 0, petals = [], running = false, visible = true, prev = 0;
+  const t0 = performance.now();
+  const resize = () => {
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = cover.clientWidth; h = cover.clientHeight;
+    cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  };
+  const target = () => Math.max(16, Math.round(w / 15));
+  const make = first => ({
+    x: first ? rnd(-w * .35, w * .9) : rnd(-w * .2, w * .95),
+    y: first ? rnd(-h * .9, h * .35) : rnd(-60, -14),
+    s: rnd(10, 18), vx: rnd(.25, .8), vy: rnd(.45, 1.05),
+    r: rnd(0, 6.28), vr: rnd(-.025, .025), f: rnd(0, 6.28), vf: rnd(.02, .055),
+    sw: rnd(0, 6.28), vs: rnd(.01, .025), a: rnd(.75, .98), c: TONES[Math.random() * TONES.length | 0]
+  });
+  const draw = p => {
+    const s = p.s, flip = Math.cos(p.f);
+    ctx.save();
+    ctx.translate(p.x, p.y); ctx.rotate(p.r);
+    ctx.scale(Math.sign(flip || 1) * Math.max(.18, Math.abs(flip)), 1);
+    ctx.globalAlpha = p.a;
+    const g = ctx.createLinearGradient(0, s * .5, 0, -s * .5);
+    g.addColorStop(0, p.c[1]); g.addColorStop(1, p.c[0]);
+    ctx.fillStyle = g;
+    ctx.beginPath();
+    ctx.moveTo(0, s * .5);
+    ctx.bezierCurveTo(-s * .58, s * .18, -s * .52, -s * .36, -s * .13, -s * .5);
+    ctx.lineTo(0, -s * .36);
+    ctx.lineTo(s * .13, -s * .5);
+    ctx.bezierCurveTo(s * .52, -s * .36, s * .58, s * .18, 0, s * .5);
+    ctx.fill();
+    ctx.restore();
+  };
+  const frame = now => {
+    if (!running) return;
+    const dt = Math.min(3, (now - (prev || now)) / 16.67); prev = now;
+    const gust = 1 + 2.2 * Math.exp(-(now - t0) / 1800);   // 처음 몇 초간 부는 봄바람
+    ctx.clearRect(0, 0, w, h);
+    const n = target();
+    for (let i = petals.length - 1; i >= 0; i--) {
+      const p = petals[i];
+      p.sw += p.vs * dt; p.f += p.vf * dt; p.r += p.vr * dt;
+      p.x += (p.vx * gust + Math.sin(p.sw) * .6) * dt;
+      p.y += (p.vy * (gust > 1.6 ? 1.25 : 1) + Math.cos(p.sw * .7) * .15) * dt;
+      if (p.y > h + 20 || p.x > w + 30) { if (petals.length > n) petals.splice(i, 1); else petals[i] = make(false); continue; }
+      draw(p);
+    }
+    requestAnimationFrame(frame);
+  };
+  const start = () => { if (!running && visible && !document.hidden) { running = true; prev = 0; requestAnimationFrame(frame); } };
+  const stop = () => { running = false; };
+  resize();
+  if (still) {   // 움직임 줄이기 설정 사용자에겐 멈춘 꽃잎만 살짝
+    for (let i = 0; i < 12; i++) { const p = make(true); p.y = rnd(0, h); draw(p); }
+    return;
+  }
+  petals = Array.from({ length: target() + 50 }, () => make(true));
+  new ResizeObserver(resize).observe(cover);
+  new IntersectionObserver(es => { visible = es[0].isIntersecting; visible ? start() : stop(); }).observe(cover);
+  document.addEventListener('visibilitychange', () => document.hidden ? stop() : start());
+  start();
+})();
 
 /* 인사말 */
 const parent = (p, rel, first) => `<div>${esc(p.father)}${p.father && p.mother ? ' · ' : ''}${esc(p.mother)}<small>의 ${esc(rel)}</small><b>${esc(first)}</b></div>`;

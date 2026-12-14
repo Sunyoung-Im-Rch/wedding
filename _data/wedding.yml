@@ -67,3 +67,6 @@ closing: |
 
 share_text: 2027년 4월 3일 토요일 오후 6시 30분, 서울대학교 교수회관 야외잔디광장
 rsvp_url: ""   # 참석 여부를 받을 구글폼 주소 (없으면 비워두기)
+
+# 오시는 길 지도 미리보기 (카카오 개발자 사이트의 JavaScript 키)
+kakao_map_key: "58decdca551db36fc7e0b31b6e8b866c"
